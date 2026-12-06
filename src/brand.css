@@ -1,0 +1,87 @@
+/* MARRC brand layer. Import AFTER index.css so it overrides the base tokens. */
+
+:root {
+  --navy-950: #232323;
+  --navy-800: #313131;
+  --navy-700: #424242;
+
+  --forest-600: #0c6454;
+  --forest-700: #094d41;
+  --forest-50: #e6f1ee;
+
+  --olive-500: #9cac3c;
+  --olive-50: #f3f6e2;
+  --marrc-red: #e41c2c;
+
+  --canvas: #f6f7f3;
+  --ink-900: #2c2c2c;
+  --red-600: #c9172a;
+  --red-50: #fdecee;
+}
+
+.sidebar,
+.auth-shell {
+  position: relative;
+}
+.sidebar::before,
+.auth-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--olive-500) 0 33.33%,
+    var(--marrc-red) 33.33% 66.66%,
+    var(--forest-600) 66.66% 100%
+  );
+}
+
+.brand-lockup {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  margin: 8px 0 20px;
+  text-align: center;
+}
+.brand-lockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.brand-platform {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest-600);
+}
+
+.auth-card .brand-lockup {
+  background: transparent;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.auth-card .brand-lockup img {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.sidebar-nav a.active {
+  background: var(--forest-600);
+  box-shadow: inset 3px 0 0 var(--olive-500);
+}
+
+:focus-visible {
+  outline: 2px solid var(--olive-500);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  color: var(--ink-900);
+}

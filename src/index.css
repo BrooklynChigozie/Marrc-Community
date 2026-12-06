@@ -1,0 +1,478 @@
+:root {
+  --navy-950: #0b1220;
+  --navy-800: #16213a;
+  --navy-700: #1f2d4d;
+
+  --forest-600: #1f7a4d;
+  --forest-700: #17603c;
+  --forest-50: #eaf6ef;
+
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e3e5ea;
+
+  --ink-900: #101828;
+  --ink-600: #4b5566;
+  --ink-400: #8a93a3;
+
+  --amber-600: #b45309;
+  --amber-50: #fef3e2;
+  --red-600: #c0362c;
+  --red-50: #fceae9;
+  --blue-600: #2559c6;
+  --blue-50: #eaf0fe;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-900);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink-900);
+  margin: 0;
+}
+
+h1 { font-size: 24px; letter-spacing: -0.3px; }
+h2 { font-size: 20px; letter-spacing: -0.2px; margin-bottom: 16px; }
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 9px 16px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button[type='submit'] {
+  background: var(--forest-600);
+  color: #fff;
+}
+button[type='submit']:hover { background: var(--forest-700); }
+
+button[type='button'] {
+  background: var(--surface);
+  color: var(--ink-600);
+  border-color: var(--border);
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-right: 6px;
+}
+button[type='button']:hover {
+  border-color: var(--ink-400);
+  color: var(--ink-900);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--forest-600);
+  outline-offset: 2px;
+}
+
+/* ---------- Forms ---------- */
+
+input {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-900);
+  margin: 0 8px 12px 0;
+}
+
+input::placeholder { color: var(--ink-400); }
+
+input:focus {
+  outline: none;
+  border-color: var(--forest-600);
+  box-shadow: 0 0 0 3px var(--forest-50);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+/* ---------- App shell / sidebar ---------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--navy-950);
+  color: #cbd3e1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 24px;
+}
+
+.sidebar-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--forest-600);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sidebar-brand-text strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+}
+
+.sidebar-brand-text span {
+  display: block;
+  font-size: 12px;
+  color: #7c8aa5;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar-nav a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #cbd3e1;
+}
+
+.sidebar-nav a:hover {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.sidebar-nav a.active {
+  background: var(--forest-600);
+  color: #fff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--navy-700);
+  padding-top: 12px;
+}
+
+.sidebar-footer button {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--navy-700);
+  color: #cbd3e1;
+  text-align: left;
+}
+
+.sidebar-footer button:hover {
+  background: var(--navy-800);
+  color: #fff;
+  border-color: var(--navy-700);
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1080px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card form {
+  margin-bottom: 0;
+}
+
+/* ---------- Stat cards ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--ink-400);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--ink-400);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-900);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--canvas);
+}
+
+/* ---------- Pills ---------- */
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+/* ---------- Feedback ---------- */
+
+.error-text {
+  color: var(--red-600);
+  background: var(--red-50);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.success-text {
+  color: var(--forest-700);
+  background: var(--forest-50);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Login ---------- */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-950);
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px rgba(11, 18, 32, 0.35);
+}
+
+.auth-card .sidebar-brand {
+  padding: 0 0 24px;
+  justify-content: center;
+}
+
+.auth-card .sidebar-brand-text strong { color: var(--ink-900); }
+.auth-card .sidebar-brand-text span { color: var(--ink-400); }
+
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.auth-card form {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.auth-card input {
+  width: 100%;
+  margin: 0 0 12px;
+}
+
+.auth-card button[type='submit'] {
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+.auth-switch button {
+  background: none;
+  border: none;
+  color: var(--forest-600);
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+
+
+/* ---------- PWA: offline bar + update/install toast ---------- */
+.pwa-offline-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--amber-50);
+  color: var(--amber-600);
+  border-bottom: 1px solid var(--amber-600);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.pwa-toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1000;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--navy-950);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.25);
+  font-size: 14px;
+}
+
+.pwa-toast-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pwa-btn-primary,
+.pwa-btn-ghost {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.pwa-btn-primary {
+  background: var(--forest-600);
+  color: #fff;
+}
+
+.pwa-btn-primary:hover {
+  background: var(--forest-700);
+}
+
+.pwa-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 480px) {
+  .pwa-toast {
+    left: 16px;
+    max-width: none;
+  }
+}
