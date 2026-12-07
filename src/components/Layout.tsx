@@ -97,6 +97,15 @@ export default function Layout() {
                         {ICONS.contacts}
                         Contacts
                     </NavLink>
+                    {/* Basic links for the 0016/0017 test pages; frontend team to add icons. */}
+                    <NavLink to="/campaigns" className={linkClass}>
+                        {ICONS.donations}
+                        Campaigns
+                    </NavLink>
+                    <NavLink to="/billing" className={linkClass}>
+                        {ICONS.evidence}
+                        Billing complaints
+                    </NavLink>
                 </nav>
 
                 <div className="sidebar-footer">
