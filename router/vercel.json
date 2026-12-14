@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "https://marrc-blue.vercel.app/" },
+    { "source": "/(.*)", "destination": "https://marrc-blue.vercel.app/$1" }
+  ]
+}
